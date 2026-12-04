@@ -3,581 +3,209 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Arena Randrianaina | Développeur Web & Logiciel</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Arena Randrianaina | Développeur Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <link rel="icon" href="/images/Logo.png" />
-
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: rgba(255, 255, 255, 0.08);
-      --text: #e2e8f0;
-      --text-light: #94a3b8;
-      --primary: #06ffa5;
-      --accent: #00d4ff;
-      --gradient: linear-gradient(135deg, #06ffa5, #00d4ff);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    a { text-decoration: none; color: inherit; }
-
-    /* ===== NAVBAR ===== */
-    .navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      padding: 1.5rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.4s ease;
-    }
-    .navbar.scrolled {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
-      padding: 1rem 5%;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
-    .nav-logo {
-      font-size: 1.6rem;
-      font-weight: 800;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-    .nav-links { display: flex; gap: 2.5rem; }
-    .nav-links a { font-weight: 500; position: relative; }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px;
-      background: var(--gradient); transition: width 0.4s;
-    }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-links a:hover { color: var(--primary); }
-
-    /* ===== HERO ===== */
-    .hero {
-      height: 100vh; min-height: 650px;
-      background: linear-gradient(rgba(15,23,42,0.9), rgba(15,23,42,0.95)), url("../images/p1.JPEG") center/cover no-repeat;
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; position: relative;
-    }
-    .hero::before {
-      content: ''; position: absolute; inset: 0;
-      background: var(--gradient); opacity: 0.15;
-    }
-    .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 2rem; }
-    .hero h1 {
-      font-size: 4.8rem; font-weight: 800;
-      background: var(--gradient); -webkit-background-clip: text; color: transparent;
-    }
-    .hero p { font-size: 1.6rem; margin: 1.5rem 0 2.5rem; color: var(--text-light); }
-    .btn {
-      padding: 14px 40px; background: var(--gradient); color: white;
-      border-radius: 50px; font-weight: 600;
-      box-shadow: 0 10px 30px rgba(6,255,165,0.3); transition: all 0.4s;
-    }
-    .btn:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(6,255,165,0.4); }
-
-    /* ===== SECTIONS ===== */
-    section { padding: 120px 20px; }
-    .container { max-width: 1200px; margin: 0 auto; }
-    h2.section-title {
-      font-size: 3rem; text-align: center; margin-bottom: 4rem;
-      background: var(--gradient); -webkit-background-clip: text;
-      color: transparent; font-weight: 800;
-    }
-
-    .slide-left, .slide-right {
-      opacity: 0; transform: translateX(-80px); transition: all 1s ease-out;
-    }
-    .slide-right { transform: translateX(80px); }
-    .slide-left.active, .slide-right.active { opacity: 1; transform: translateX(0); }
-
-    /* About */
-    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-    .about-img img {
-      width: 320px; height: 320px; border-radius: 50%; object-fit: cover;
-      border: 6px solid transparent;
-      background: var(--gradient) padding-box, var(--gradient) border-box;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-    }
-
-    /* Carrousel projets */
-    .carousel-container { position: relative; display: flex; align-items: center; gap: 20px; }
-    .projects-track-outer { overflow: hidden; width: 100%; padding: 20px 0; }
-    .projects-grid {
-      display: flex; gap: 2.5rem;
-      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .card {
-      min-width: 340px; flex: 0 0 340px;
-      background: var(--card); backdrop-filter: blur(12px);
-      border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.1); transition: all 0.4s;
-    }
-    .card:hover {
-      transform: translateY(-15px); border-color: var(--primary);
-      box-shadow: 0 25px 50px rgba(6,255,165,0.25);
-    }
-    .card img { width: 100%; height: 200px; object-fit: cover; }
-    .card-content { padding: 2rem; }
-    .card-content h3 { color: var(--primary); margin-bottom: 0.8rem; }
-    .nav-btn {
-      background: var(--card); border: 1px solid var(--primary); color: var(--primary);
-      width: 50px; height: 50px; border-radius: 50%; cursor: pointer; z-index: 10;
-      display: flex; justify-content: center; align-items: center; transition: all 0.3s;
-    }
-    .nav-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 15px var(--primary); }
-    .no-transition { transition: none !important; }
-
-    /* Veille & Skills */
-    .veille-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2.5rem; }
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
-    .skill-card {
-      background: var(--card); backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.1); border-radius: 18px;
-      padding: 2.5rem 2rem; text-align: center; transition: 0.4s;
-    }
-    .skill-card:hover { border-color: var(--primary); transform: translateY(-10px); }
-    .skill-card i {
-      font-size: 3.5rem; background: var(--gradient);
-      -webkit-background-clip: text; color: transparent; margin-bottom: 1rem;
-    }
-
-    /* ===== GLPI SECTION ===== */
-    .glpi-section {
-      background: rgba(255,255,255,0.03);
-      border-top: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .glpi-intro {
-      text-align: center;
-      max-width: 750px;
-      margin: 0 auto 4rem;
-      color: var(--text-light);
-      font-size: 1.05rem;
-      line-height: 1.8;
-    }
-    .glpi-intro strong { color: var(--primary); }
-    .glpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-      margin-bottom: 3rem;
-    }
-    .glpi-card {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 18px;
-      padding: 2rem;
-      transition: all 0.4s;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .glpi-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--gradient);
-      transform: scaleX(0);
-      transition: transform 0.4s;
-      transform-origin: left;
-    }
-    .glpi-card:hover::before { transform: scaleX(1); }
-    .glpi-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(6,255,165,0.12);
-    }
-    .glpi-card .glpi-icon {
-      width: 52px; height: 52px;
-      border-radius: 14px;
-      background: var(--gradient);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 1.2rem;
-      color: #000;
-    }
-    .glpi-card h4 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 1rem;
-    }
-    .glpi-card p {
-      font-size: 0.92rem;
-      color: var(--text-light);
-      line-height: 1.6;
-      flex-grow: 1;
-    }
-    .glpi-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1.5rem 0;
-      flex-grow: 1;
-    }
-    .glpi-list li {
-      font-size: 0.88rem;
-      color: var(--text-light);
-      margin-bottom: 0.6rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
-      line-height: 1.4;
-    }
-    .glpi-list li i {
-      color: var(--primary);
-      font-size: 0.75rem;
-      margin-top: 0.3rem;
-    }
-    .glpi-card-footer {
-      margin-top: auto;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--primary);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 0.8rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .glpi-card-footer i {
-      font-size: 0.9rem;
-    }
-    .glpi-status-container {
-      display: flex;
-      justify-content: center;
-      margin-top: 3.5rem;
-    }
-    .glpi-status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      padding: 10px 24px;
-      border-radius: 50px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid rgba(0, 212, 255, 0.3);
-      color: var(--accent);
-      background: rgba(0, 212, 255, 0.05);
-      box-shadow: 0 4px 15px rgba(0, 214, 255, 0.05);
-    }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--accent);
-      border-radius: 50%;
-      box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
-      animation: pulse 1.6s infinite;
-    }
-    @keyframes pulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
-      }
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 8px rgba(0, 212, 255, 0);
-      }
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0);
-      }
-    }
-
-    .social-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 5rem; }
-    .social-links a {
-      padding: 16px 36px; background: var(--card);
-      border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; transition: all 0.4s;
-    }
-    .social-links a:hover { background: var(--primary); color: #000; transform: translateY(-6px); }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .about { grid-template-columns: 1fr; text-align: center; }
-      .hero h1 { font-size: 3.8rem; }
-      .nav-links { gap: 1.5rem; font-size: 0.95rem; }
-      .card { min-width: 300px; flex-basis: 300px; }
-    }
-    @media (max-width: 600px) {
-      .hero h1 { font-size: 2.8rem; }
-      .hero p { font-size: 1.3rem; }
-      h2.section-title { font-size: 2.5rem; }
-      .card { min-width: 100%; flex-basis: 100%; }
-    }
-  </style>
+  <link rel="stylesheet" href="pages/style.css"/>
 </head>
 <body>
 
   <nav class="navbar" id="navbar">
-    <div class="nav-logo">Arena</div>
-    <div class="nav-links">
-      <a href="#about">À propos</a>
-      <a href="#projects">Projets</a>
-      <a href="#veille">Veille IA</a>
-      <a href="#skills">Compétences</a>
-      <a href="#glpi">GLPI</a>
-      <a href="#contact">Contact</a>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo"><span class="logo-mark">A</span><span>Arena</span></a>
+      <div class="nav-links">
+        <a href="#about">À propos</a>
+        <a href="#projects">Projets</a>
+        <a href="#veille">Veille IA</a>
+        <a href="#skills">Compétences</a>
+        <a href="#contact" class="nav-mobile-cta">Me contacter</a>
+      </div>
+      <a href="#contact" class="btn btn-dark btn-sm nav-cta">Me contacter</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
+  <!-- HERO -->
   <header class="hero">
-    <div class="hero-content">
-      <h1>Arena Randrianaina</h1>
-      <p>Développeur Web & Logiciel • Passionné d'IA</p>
-      <a href="ArenaCV.pdf" class="btn">Voir CV</a>
+    <div class="hero-card">
+      <div class="hero-text">
+        <h1>Développeur Web <span class="muted">Passionné d'IA</span></h1>
+        <p>Je suis Arena Randrianaina, étudiant à la MCCI Business School. Je conçois des sites web et des applications Java, avec un vrai intérêt pour l'IA générative.</p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-dark">Voir mes projets</a>
+          <a href="ArenaCV.pdf" class="btn btn-light">Télécharger CV</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>4</strong><span>Projets réalisés</span></div>
+          <div class="stat"><strong>2024</strong><span>Début du code</span></div>
+          <div class="stat"><strong>50+</strong><span>Sources de veille</span></div>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <!-- METS TON LIEN D'IMAGE DANS src="" -->
+        <img src="../images/Iorenart.jpg" alt="Photo d'Arena" />
+      </div>
+
+      <div class="hero-glass">
+        <div>
+          <small>Disponible</small>
+          <h3>Stages & projets</h3>
+          <p>Écris-moi quelques détails, je te réponds rapidement.</p>
+        </div>
+        <a href="#contact" class="arrow-btn" aria-label="Me contacter"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span><i class="fa-brands fa-html5"></i>HTML</span>
+        <span><i class="fa-brands fa-css3-alt"></i>CSS</span>
+        <span><i class="fa-brands fa-js"></i>JavaScript</span>
+        <span><i class="fa-brands fa-php"></i>PHP</span>
+        <span><i class="fa-brands fa-java"></i>Java</span>
+        <span><i class="fa-brands fa-python"></i>Python</span>
+        <span><i class="fa-solid fa-database"></i>MySQL</span>
+        <span><i class="fa-brands fa-git-alt"></i>Git</span>
+        <span><i class="fa-brands fa-github"></i>GitHub</span>
+        <span><i class="fa-brands fa-html5"></i>HTML</span>
+        <span><i class="fa-brands fa-css3-alt"></i>CSS</span>
+        <span><i class="fa-brands fa-js"></i>JavaScript</span>
+        <span><i class="fa-brands fa-php"></i>PHP</span>
+        <span><i class="fa-brands fa-java"></i>Java</span>
+        <span><i class="fa-brands fa-python"></i>Python</span>
+        <span><i class="fa-solid fa-database"></i>MySQL</span>
+        <span><i class="fa-brands fa-git-alt"></i>Git</span>
+        <span><i class="fa-brands fa-github"></i>GitHub</span>
+      </div>
     </div>
   </header>
 
-  <section id="about" class="container">
-    <div class="about">
+  <!-- À PROPOS -->
+  <section id="about">
+    <div class="container about">
       <div class="about-img slide-left">
-        <img src="../images/Arena6.PNG" alt="Arena Randrianaina">
+        <img src="images/Arena6.PNG" alt="Arena">
       </div>
       <div class="about-text slide-right">
         <h3>À propos de moi</h3>
-        <p>Étudiant malgache à la MCCI Business School (Maurice). Spécialisé en développement d'applications Java et solutions web. Je code depuis 2024 en mettant l'accent sur la performance et l'ergonomie utilisateur.</p>
-        <p>Curieux, rigoureux et passionné par l'intégration de l'intelligence artificielle dans les outils de gestion.</p>
+        <p>Étudiant malgache en développement web full stack à la MCCI Business School (Maurice). Je code depuis 2024 avec HTML, CSS, JavaScript, PHP, MySQL, Java , React</p>
+        <p>Curieux, rigoureux et toujours à l'affût des dernières tendances tech.</p>
+      </div>
+    </div>
+    <div class="container facts">
+      <!-- MODIFIE ICI TON NIVEAU D'ÉTUDES -->
+      <div class="fact pop" style="--d:0s">
+        <div class="fact-ico"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div><small>Niveau d'études</small><strong>Bachelor CDWFS</strong><em>MCCI Business School</em></div>
+      </div>
+      <!-- MODIFIE ICI TON ÂGE : change data-count="21" -->
+      <div class="fact pop" style="--d:.15s">
+        <div class="fact-ico"><i class="fa-solid fa-cake-candles"></i></div>
+        <div><small>Âge</small><strong><span data-count="22">0</span> ans</strong><em>13 Juin 2004</em></div>
+      </div>
+      <div class="fact pop" style="--d:.3s">
+        <div class="fact-ico"><i class="fa-solid fa-earth-africa"></i></div>
+        <div><small>Nationalité</small><strong>Malgache</strong><em>Madagascar</em></div>
       </div>
     </div>
   </section>
 
-  <section id="projects" class="container">
-    <h2 class="section-title slide-left">Mes Projets</h2>
-    <div class="carousel-container">
-      <button class="nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
-      <div class="projects-track-outer">
-        <div class="projects-grid" id="projectTrack">
-          <a href="pages/Supercar.html" class="card">
-            <img src="../images/voitures.jpg" alt="Supercar">
-            <div class="card-content">
-              <h3>Supercar Concession</h3>
-              <p>Site web + système de réservation complet</p>
-            </div>
-          </a>
-          <a href="pages/Gasik'art.html" class="card">
-            <img src="../images/stage1.jpg" alt="Gasik'art">
-            <div class="card-content">
-              <h3>Gasik'art – Stock & Caisse</h3>
-              <p>Solution Java & PostgreSQL pour boutique artisanale</p>
-            </div>
-          </a>
-          <div class="card">
-            <a href="pages/VMS.html">
-              <img src="../images/voucher.jpg" alt="VMS">
-              <div class="card-content">
-                <h3>VMS – Voucher System</h3>
-                <p>Application Java Desktop fluide et sécurisée</p>
-              </div>
-            </a>
-          </div>
-          <div class="card">
-            <a href="pages/kot.html">
-              <img src="../images/kot.png" alt="Stage2">
-              <div class="card-content">
-                <h3>Gestion de présence</h3>
-                <p>Application Java de gestion RH et salaires</p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
-    </div>
-  </section>
-
-  <section id="veille" class="container">
-    <h2 class="section-title slide-right">Veille Technologique – IA</h2>
-    <p style="text-align:center; max-width:800px; margin:0 auto 4rem; color:var(--text-light);">
-      J'utilise des outils automatisés pour suivre les avancées des LLM et du développement logiciel.
-    </p>
-    <div class="veille-grid">
-      <a href="https://mail.google.com/mail/u/1/#search/alert" target="_blank" class="card slide-left">
-        <img src="images/Google Alert.jpg" alt="Google Alerts">
-        <div class="card-content"><h3>Google Alerts</h3><p>Alertes ciblées sur l'IA et les frameworks Java/Web.</p></div>
-      </a>
-      <a href="https://www.inoreader.com" target="_blank" class="card slide-right">
-        <img src="images/Flux RSS.jpg" alt="RSS">
-        <div class="card-content"><h3>Flux RSS</h3><p>Centralisation de 50+ sources technologiques.</p></div>
-      </a>
-      <a href="https://www.inoreader.com" target="_blank" class="card slide-left">
-        <img src="images/Inoreader.png" alt="Inoreader" style="background:#fff;padding:20px;">
-        <div class="card-content"><h3>Inoreader Pro</h3><p>Affichage dynamique des dernières actualités tech.</p></div>
-      </a>
-    </div>
-  </section>
-
-  <section id="skills" class="container">
-    <div class="skills-grid">
-      <div class="skill-card slide-left"><i class="fa-solid fa-code"></i><h3>Web</h3><p>HTML • CSS • JS • Bootstrap</p></div>
-      <div class="skill-card slide-right"><i class="fa-solid fa-laptop-code"></i><h3>Programmation</h3><p>Java • JavaFX • Python</p></div>
-      <div class="skill-card slide-left"><i class="fa-solid fa-database"></i><h3>DB</h3><p>PostgreSQL • MySQL • CRUD</p></div>
-      <div class="skill-card slide-right"><i class="fa-brands fa-git-alt"></i><h3>Outils</h3><p>Git • GitHub • IntelliJ IDEA • VS Code</p></div>
-    </div>
-  </section>
-
-  <!-- ===== SECTION GLPI OPTIMISÉE ===== -->
-  <section id="glpi" class="glpi-section">
+  <!-- PROJETS -->
+  <section id="projects">
     <div class="container">
-      <h2 class="section-title slide-left">Gérer le patrimoine informatique (GLPI)</h2>
-      <p class="glpi-intro slide-right">
-        En complément de mon parcours de développeur, j'expérimente la gestion d'infrastructures informatiques et le support utilisateur avec la solution open source <strong>GLPI</strong>.
-      </p>
-
-      <div class="glpi-grid">
-        <!-- Card 1: Installation -->
-        <div class="glpi-card slide-left">
-          <div>
-            <div class="glpi-icon"><i class="fa-solid fa-download"></i></div>
-            <h4>Installation & Déploiement</h4>
-            <ul class="glpi-list">
-              <li><i class="fa-solid fa-chevron-right"></i> Installation de MAMP en local</li>
-              <li><i class="fa-solid fa-chevron-right"></i> Configuration de la BDD MySQL</li>
-              <li><i class="fa-solid fa-chevron-right"></i> Initialisation de l'interface GLPI</li>
-            </ul>
+      <h2 class="section-title slide-left">Mes projets</h2>
+      <p class="section-sub">Des applications web et desktop pensées pour de vrais besoins.</p>
+      <div class="proj-carousel slide-left">
+      <div class="projects-grid carousel" id="projGrid">
+        <a href="pages/Supercar.html" class="card">
+          <img src="images/voitures.jpg" alt="Supercar">
+          <div class="card-content">
+            <h3>Supercar Concession</h3>
+            <p>Site complet + réservation d'essai + admin sécurisé</p>
           </div>
-          <div class="glpi-card-footer">
-            <i class="fa-solid fa-graduation-cap"></i> sur nos tp de classes
+        </a>
+        <a href="pages/Gasik'art.html" class="card">
+          <img src="images/stage1.jpg" alt="Gasik'art">
+          <div class="card-content">
+            <h3>Gasik'art – Stock & Caisse</h3>
+            <p>Gestion complète pour entreprise artisanale</p>
           </div>
-        </div>
-
-        <!-- Card 2: Tickets -->
-        <div class="glpi-card slide-right">
-          <div>
-            <div class="glpi-icon"><i class="fa-solid fa-ticket"></i></div>
-            <h4>Gestion des Tickets</h4>
-            <ul class="glpi-list">
-              <li><i class="fa-solid fa-chevron-right"></i> Création de demandes & d'incidents</li>
-              <li><i class="fa-solid fa-chevron-right"></i> Suivi et attribution à un technicien</li>
-              <li><i class="fa-solid fa-chevron-right"></i> Cycles de vie et changement de statuts</li>
-            </ul>
+        </a>
+        <a href="pages/VMS.html" class="card">
+          <img src="images/voucher.jpg" alt="VMS">
+          <div class="card-content">
+            <h3>VMS – Voucher System</h3>
+            <p>Application Java desktop fluide</p>
           </div>
-          <div class="glpi-card-footer">
-            <i class="fa-solid fa-person-digging"></i> exercices pratiques en classe
+        </a>
+        <a href="pages/Kot.html" class="card">
+          <img src="images/stage2.jpg" alt="Kot Robert">
+          <div class="card-content">
+            <h3>Kot Robert – Présence & Salaires</h3>
+            <p>Suivi des employés et calcul des salaires</p>
           </div>
-        </div>
-
-        <!-- Card 3: Gestion de parc -->
-        <div class="glpi-card slide-left">
-          <div>
-            <div class="glpi-icon"><i class="fa-solid fa-desktop"></i></div>
-            <h4>Gestion de Parc</h4>
-            <ul class="glpi-list">
-              <li><i class="fa-solid fa-chevron-right"></i> Ajout d'ordinateurs & périphériques</li>
-              <li><i class="fa-solid fa-chevron-right"></i> Réalisation de l'inventaire matériel</li>
-            </ul>
-          </div>
-          <div class="glpi-card-footer">
-            <i class="fa-solid fa-diagram-project"></i> tp : création d'un petit parc
-          </div>
-        </div>
-
-        <!-- Card 4: Utilisateurs -->
-        <div class="glpi-card slide-right">
-          <div>
-            <div class="glpi-icon"><i class="fa-solid fa-users-gear"></i></div>
-            <h4>Gestion des Utilisateurs</h4>
-            <ul class="glpi-list">
-              <li><i class="fa-solid fa-chevron-right"></i> Création de comptes utilisateurs</li>
-              <li><i class="fa-solid fa-chevron-right"></i> Attribution de profils d'accès</li>
-              <li><i class="fa-solid fa-chevron-right"></i> Configuration globale des droits</li>
-            </ul>
-          </div>
-          <div class="glpi-card-footer">
-            <i class="fa-solid fa-user-shield"></i> administration & profils
-          </div>
-        </div>
+        </a>
       </div>
+      <div class="proj-controls">
+        <button class="proj-arrow" id="projPrev" aria-label="Projets précédents"><i class="fas fa-arrow-left"></i></button>
+        <div class="proj-dots" id="projDots"></div>
+        <button class="proj-arrow" id="projNext" aria-label="Projets suivants"><i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+    </div>
+  </section>
 
-      <!-- Badge global de statut sous les cartes -->
-      <div class="glpi-status-container slide-left">
-        <span class="glpi-status-badge">
-          <span class="pulse-dot"></span> En cours d'apprentissage
-        </span>
+  <!-- VEILLE -->
+  <section id="veille">
+    <div class="container">
+      <h2 class="section-title slide-right">Veille technologique</h2>
+      <p class="section-sub">Je reste à jour quotidiennement sur l'IA générative grâce à des outils automatisés.</p>
+      <div class="veille-grid">
+        <a href="https://mail.google.com/mail/u/1/#search/alert" target="_blank" class="card slide-left">
+          <img src="images/Google Alert.jpg" alt="Google Alerts">
+          <div class="card-content"><h3>Google Alerts</h3><p>Alertes email sur IA générative, LLM, diffusion models…</p></div>
+        </a>
+        <a href="https://www.inoreader.com" target="_blank" class="card slide-right">
+          <img src="images/Flux RSS.jpg" alt="RSS">
+          <div class="card-content"><h3>Flux RSS</h3><p>Centralisation de 50+ sources tech</p></div>
+        </a>
+        <a href="https://www.inoreader.com" target="_blank" class="card slide-left">
+          <img src="images/Inoreader.png" alt="Inoreader" style="background:#fff;padding:20px;">
+          <div class="card-content"><h3>Inoreader Pro</h3><p>Mon dashboard de veille organisé par thèmes</p></div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="container">
-    <h2 class="section-title slide-right">Me contacter</h2>
-    <div class="social-links">
-      <a href="https://www.facebook.com/arena.randrianaina" target="_blank">Facebook</a>
-      <a href="https://www.instagram.com/arenaior/" target="_blank">Instagram</a>
-      <a href="https://www.linkedin.com/in/arena-randrianaina-3a0128398/" target="_blank">LinkedIn</a>
-      <a href="mailto:arena.randrianaina@email.com">Email direct</a>
+  <!-- COMPÉTENCES -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title slide-left">Compétences</h2>
+      <p class="section-sub">Les langages et outils que j'utilise au quotidien.</p>
+      <div class="skills-grid">
+        <div class="skill-card slide-left"><i class="fa-solid fa-code"></i><h3>Web</h3><p>HTML • CSS • JS • PHP • Bootstrap</p></div>
+        <div class="skill-card slide-right"><i class="fa-solid fa-laptop-code"></i><h3>Programmation</h3><p>Python • Java • JavaFX</p></div>
+        <div class="skill-card slide-left"><i class="fa-solid fa-database"></i><h3>DB</h3><p>MySQL • CRUD • MAMP</p></div>
+        <div class="skill-card slide-right"><i class="fa-brands fa-git-alt"></i><h3>Outils</h3><p>Git • GitHub • Vercel • VS Code</p></div>
+      </div>
     </div>
   </section>
 
-  <script>
-    /* Navbar Scroll */
-    window.addEventListener('scroll', () => {
-      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-    });
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box slide-right">
+      <h2>Un projet ? Une question ?</h2>
+      <p>Écrivons l'avenir ensemble.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/arena.randrianaina" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a>
+        <a href="https://www.instagram.com/arenaior/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="https://www.linkedin.com/in/arena-randrianaina" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+        <a href="mailto:arenarandrianaina1@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+      </div>
+    </div>
+  </section>
 
-    /* Smooth Scroll */
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if(target) target.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    /* Animation Observer */
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.slide-left, .slide-right').forEach(el => observer.observe(el));
-
-    /* Carousel Logic */
-    const track = document.getElementById('projectTrack');
-    const nextBtn = document.getElementById('nextBtn');
-    const prevBtn = document.getElementById('prevBtn');
-    const originalCards = Array.from(track.children);
-    originalCards.forEach(card => track.appendChild(card.cloneNode(true)));
-    
-    let index = 0;
-    const totalOriginals = originalCards.length;
-
-    function updateCarousel() {
-      const cardWidth = track.children[0].offsetWidth;
-      const gap = parseFloat(getComputedStyle(track).gap) || 0;
-      track.style.transform = `translateX(${-index * (cardWidth + gap)}px)`;
-    }
-
-    nextBtn.addEventListener('click', () => {
-      index++;
-      track.classList.remove('no-transition');
-      updateCarousel();
-      if (index >= totalOriginals) {
-        setTimeout(() => { track.classList.add('no-transition'); index = 0; updateCarousel(); }, 600);
-      }
-    });
-
-    prevBtn.addEventListener('click', () => {
-      if (index <= 0) {
-        track.classList.add('no-transition'); index = totalOriginals; updateCarousel();
-        setTimeout(() => { track.classList.remove('no-transition'); index--; updateCarousel(); }, 10);
-      } else { index--; updateCarousel(); }
-    });
-
-    window.addEventListener('resize', updateCarousel);
-    updateCarousel();
-  </script>
-
+  <script src="pages/main.js"></script>
 </body>
 </html>

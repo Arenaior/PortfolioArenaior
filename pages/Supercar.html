@@ -4,355 +4,347 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Projet Supercar | Arena Randrianaina</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: rgba(255, 255, 255, 0.08);
-      --text: #e2e8f0;
-      --text-light: #94a3b8;
-      --primary: #06ffa5;
-      --accent: #00d4ff;
-      --gradient: linear-gradient(135deg, #06ffa5, #00d4ff);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    a { text-decoration: none; color: inherit; }
+:root{--bg:#f4f4f5;--panel:#e9e9eb;--ink:#141414;--muted:#8b8b90;--line:#e2e2e5;--white:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;min-height:100vh}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-family:'Lora',serif;font-weight:600;line-height:1.15}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-    /* Navbar */
-    .navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      padding: 1.5rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.4s ease;
-    }
-    .navbar.scrolled {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
-      padding: 1rem 5%;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
-    .nav-logo {
-      font-size: 1.6rem;
-      font-weight: 800;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-    .nav-links a {
-      margin-left: 2.5rem;
-      font-weight: 500;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px;
-      background: var(--gradient); transition: width 0.4s;
-    }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-links a:hover { color: var(--primary); }
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.1rem 5%;transition:all .4s ease}
+.navbar.scrolled{background:rgba(244,244,245,.85);backdrop-filter:blur(12px);padding:.7rem 5%;box-shadow:0 1px 0 var(--line)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-logo{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:1.1rem}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:'Lora',serif;font-size:1.2rem}
+.nav-links{display:flex;gap:2.2rem}
+.nav-links a{font-size:.95rem;font-weight:500;color:var(--ink);transition:color .3s}
+.nav-links a:hover{color:var(--muted)}
 
-    /* Hero */
-    .project-hero {
-      height: 80vh;
-      min-height: 500px;
-      background: linear-gradient(rgba(15,23,42,0.85), rgba(15,23,42,0.95)),
-                  url('../images/voitures.jpg') center/cover no-repeat;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-    }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 900px;
-      padding: 2rem;
-    }
-    .hero-content h1 {
-      font-size: clamp(2.5rem, 8vw, 4.5rem);
-      font-weight: 800;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      color: transparent;
-      margin-bottom: 1rem;
-    }
-    .hero-content p {
-      font-size: 1.2rem;
-      color: var(--text-light);
-      margin-bottom: 2rem;
-    }
+/* BOUTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:14px 26px;border-radius:12px;font-weight:500;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .3s,box-shadow .3s,background .3s;font-family:inherit}
+.btn:hover{transform:translateY(-3px)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.btn-light{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn-light:hover{background:#fafafa}
+.btn-sm{padding:10px 20px;font-size:.9rem}
+.btn-group{display:flex;gap:14px;flex-wrap:wrap}
 
-    /* SLIDER SECTION */
-    .container { max-width: 1300px; margin: 0 auto; padding: 80px 20px; }
-    
-    .slider-container {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-top: 2rem;
-    }
+/* HERO (accueil) */
+.hero{padding:110px 20px 30px}
+.hero-card{max-width:1200px;margin:0 auto;background:var(--panel);border-radius:32px;min-height:620px;position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center}
+.hero-text{padding:3rem 3rem 3rem 5rem;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);letter-spacing:-.02em;margin-bottom:1.4rem}
+.hero h1 .muted{color:#9a9a9d;display:block}
+.hero-text>p{color:#55555a;font-size:1.1rem;max-width:460px;margin-bottom:2rem}
+.stats{display:flex;gap:2.8rem;margin-top:3rem;flex-wrap:wrap}
+.stat strong{display:block;font-family:'Lora',serif;font-size:2.2rem;font-weight:500;line-height:1.1}
+.stat span{color:var(--muted);font-size:.95rem}
+.hero-photo{position:absolute;right:0;bottom:0;top:0;width:46%;border-radius:0 32px 32px 0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;background:linear-gradient(160deg,#cfcfd3,#b8b8bd);color:#666;font-size:.9rem}
+.hero-glass{position:absolute;right:2.2rem;bottom:2.2rem;width:min(78%,400px);background:rgba(40,40,44,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:1.2rem 1.3rem;color:#fff;display:flex;gap:1rem;align-items:center;justify-content:space-between;z-index:3}
+.hero-glass small{opacity:.7;font-size:.8rem}
+.hero-glass h3{font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:600;margin:.2rem 0}
+.hero-glass p{font-size:.85rem;opacity:.85;line-height:1.4}
+.arrow-btn{flex-shrink:0;width:48px;height:48px;border-radius:12px;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .3s}
+.arrow-btn:hover{transform:rotate(45deg)}
 
-    .slider-wrapper {
-      overflow: hidden;
-      width: 100%;
-      padding: 30px 10px;
-    }
+/* BANDE TECHNOS */
+.marquee{max-width:1200px;margin:2.2rem auto 0;background:var(--white);border:1px solid var(--line);border-radius:22px;overflow:hidden;padding:1.3rem 0}
+.marquee-track{display:flex;gap:3.5rem;width:max-content;animation:scroll 28s linear infinite}
+.marquee-track span{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:1.05rem;white-space:nowrap}
+.marquee-track i{font-size:1.4rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
-    .cards-slider {
-      display: flex;
-      gap: 2rem;
-      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-    }
+/* SECTIONS */
+section{padding:90px 20px}
+.container{max-width:1200px;margin:0 auto}
+.section-title{font-size:clamp(2rem,4vw,3rem);text-align:center;margin-bottom:1rem;letter-spacing:-.01em}
+.section-sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 3.5rem}
+.slide-left,.slide-right{opacity:0;transition:all 1s ease-out}
+.slide-left{transform:translateX(-60px)}
+.slide-right{transform:translateX(60px)}
+.slide-left.active,.slide-right.active{opacity:1;transform:translateX(0)}
 
-    .card {
-      min-width: calc(33.333% - 1.34rem); /* 3 cartes sur desktop */
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 24px;
-      padding: 2.5rem;
-      transition: all 0.4s ease;
-      display: flex;
-      flex-direction: column;
-      height: 380px;
-    }
+/* A PROPOS */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img{display:flex;justify-content:center}
+.about-img img{width:320px;height:320px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.about-text h3{font-size:2rem;margin-bottom:1rem}
+.about-text p{color:#55555a;margin-bottom:1rem}
 
-    .card:hover {
-      transform: translateY(-10px);
-      border-color: var(--primary);
-      background: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 20px 40px rgba(6,255,165,0.15);
-    }
+/* CARTES */
+.projects-grid,.veille-grid,.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.card{display:block;background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .4s,box-shadow .4s}
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(0,0,0,.09)}
+.card img{width:100%;height:200px;object-fit:cover;display:block}
+.card img.logo-img{object-fit:contain;background:#f0f0f1;padding:18px}
+.card-content{padding:1.6rem}
+.card-content h3{font-size:1.35rem;margin-bottom:.5rem}
+.card-content p{color:var(--muted);font-size:.95rem}
+.info-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:2.2rem;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
+.info-card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(0,0,0,.09)}
+.info-card h3{font-size:1.4rem;margin-bottom:.8rem}
+.info-card p{color:var(--muted);flex-grow:1;margin-bottom:1.6rem}
+.info-card .btn{align-self:flex-start}
 
-    .card h3 {
-      font-size: 1.6rem;
-      margin-bottom: 1.2rem;
-      color: var(--primary);
-    }
+/* COMPETENCES */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.6rem}
+.skill-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:2.2rem 1.6rem;text-align:center;transition:transform .4s,box-shadow .4s}
+.skill-card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(0,0,0,.09)}
+.skill-card i{width:64px;height:64px;border-radius:18px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.6rem;margin:0 auto 1.2rem}
+.skill-card h3{font-size:1.3rem;margin-bottom:.4rem}
+.skill-card p{color:var(--muted);font-size:.95rem}
 
-    .card p {
-      color: var(--text-light);
-      font-size: 1rem;
-      flex-grow: 1;
-      margin-bottom: 1.5rem;
-    }
+/* CONTACT */
+.contact-box{max-width:1200px;margin:0 auto;background:var(--ink);color:#fff;border-radius:32px;padding:5rem 2rem;text-align:center}
+.contact-box h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem}
+.contact-box p{color:#a0a0a6;margin-bottom:2.5rem}
+.social-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.social-links a{padding:14px 28px;border:1px solid rgba(255,255,255,.2);border-radius:12px;transition:all .3s}
+.social-links a:hover{background:#fff;color:var(--ink);transform:translateY(-4px)}
 
-    .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      background: var(--gradient);
-      color: #000;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-align: center;
-      transition: all 0.3s;
-    }
-    .btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 10px 20px rgba(6,255,165,0.3);
-    }
+/* PAGES PROJET */
+.page-hero{padding:110px 20px 20px}
+.page-card{max-width:1200px;margin:0 auto;border-radius:32px;min-height:460px;display:flex;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;background:linear-gradient(rgba(233,233,235,.93),rgba(233,233,235,.97)),var(--hero-img,none) center/cover no-repeat,var(--panel)}
+.page-card h1{font-size:clamp(2.5rem,7vw,4.4rem);letter-spacing:-.02em;margin-bottom:1rem}
+.page-card p{color:#55555a;font-size:1.15rem;max-width:680px;margin:0 auto 2rem}
+.page-card .btn-group{justify-content:center}
+.page-section{max-width:1200px;margin:0 auto;padding:70px 20px 90px}
+.btn-home{display:block;width:fit-content;margin:3.5rem auto 0}
 
-    /* Navigation Buttons */
-    .nav-btn {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: var(--primary);
-      width: 55px;
-      height: 55px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      transition: all 0.3s;
-      z-index: 10;
-      flex-shrink: 0;
-    }
-    .nav-btn:hover {
-      background: var(--primary);
-      color: #000;
-      box-shadow: 0 0 25px rgba(6,255,165,0.4);
-    }
-    .prev-btn { margin-right: 15px; }
-    .next-btn { margin-left: 15px; }
+/* SLIDER */
+.slider-container{position:relative;display:flex;align-items:center}
+.slider-wrapper{overflow:hidden;width:100%;padding:20px 10px}
+.cards-slider{display:flex;gap:2rem;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.cards-slider .info-card{min-width:calc(33.333% - 1.34rem);height:340px}
+.nav-btn{background:var(--white);border:1px solid var(--line);color:var(--ink);width:52px;height:52px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .3s;flex-shrink:0;z-index:10}
+.nav-btn:hover{background:var(--ink);color:#fff}
+.prev-btn{margin-right:14px}.next-btn{margin-left:14px}
 
-    .btn-home {
-      display: block;
-      width: fit-content;
-      margin: 4rem auto 0;
-      padding: 14px 40px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: var(--text);
-      border-radius: 50px;
-      font-weight: 600;
-      transition: all 0.3s;
-    }
-    .btn-home:hover {
-      background: white;
-      color: black;
-    }
+/* RESPONSIVE */
+@media (max-width:1100px){.cards-slider .info-card{min-width:calc(50% - 1rem)}}
+@media (max-width:900px){
+  .hero-card{grid-template-columns:1fr;min-height:0}
+  .hero-text{padding:2.5rem 1.8rem 1rem}
+  .hero-photo{position:relative;top:0;width:100%;height:440px;border-radius:0 0 32px 32px}
+  .about{grid-template-columns:1fr;text-align:center;gap:2.5rem}
+  .nav-cta{display:none}
+}
+@media (max-width:768px){
+  .nav-links{gap:1rem}.nav-links a{font-size:.82rem}
+  .nav-logo span:last-child{display:none}
+  .cards-slider .info-card{min-width:100%}
+  .slider-container{flex-direction:column}
+  .nav-btn{position:absolute;bottom:-70px}
+  .prev-btn{left:25%}.next-btn{right:25%}
+  .page-section{padding-bottom:120px}
+  .hero-glass{right:1rem;bottom:1rem;left:1rem;width:auto}
+}
 
-    /* Responsive */
-    @media (max-width: 1100px) {
-      .card { min-width: calc(50% - 1rem); } /* 2 cartes */
-    }
-    @media (max-width: 768px) {
-      .card { min-width: 100%; } /* 1 carte */
-      .slider-container { flex-direction: column; }
-      .nav-btn { position: absolute; bottom: -70px; }
-      .prev-btn { left: 25%; }
-      .next-btn { right: 25%; }
-      .container { padding-bottom: 120px; }
-    }
-  </style>
+/* ===== MOBILE : menu burger + finitions ===== */
+.nav-toggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0}
+.nav-toggle span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
+.navbar.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.navbar.open .nav-toggle span:nth-child(2){opacity:0}
+.navbar.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links .nav-mobile-cta{display:none}
+
+@media (max-width:900px){
+  .navbar,.navbar.scrolled{padding:.75rem 16px;background:rgba(244,244,245,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+  .nav-toggle{display:flex}
+  .nav-logo span:last-child{display:inline}
+  .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:16px;right:16px;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:.6rem;box-shadow:0 20px 40px rgba(0,0,0,.12)}
+  .navbar.open .nav-links{display:flex}
+  .nav-links a{font-size:1.05rem;padding:.95rem 1rem;border-radius:12px}
+  .nav-links a:hover{background:var(--bg);color:var(--ink)}
+  .nav-links .nav-mobile-cta{display:block;background:var(--ink);color:#fff;text-align:center;margin-top:.4rem}
+  .nav-links .nav-mobile-cta:hover{background:#2a2a2a;color:#fff}
+
+  .hero{padding:84px 14px 20px}
+  .hero-card{border-radius:26px}
+  .hero-text{padding:2rem 1.4rem 1.4rem}
+  .hero h1{font-size:clamp(2.2rem,9vw,3.2rem);margin-bottom:1rem}
+  .hero-text>p{font-size:1rem;max-width:none;margin-bottom:1.5rem}
+  .hero .btn-group .btn{flex:1 1 150px}
+  .stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem;margin-top:2rem}
+  .stat strong{font-size:1.8rem}
+  .stat span{font-size:.8rem}
+  .hero-photo{height:420px;border-radius:0 0 26px 26px}
+  .hero-photo img{object-position:center top}
+  .hero-glass{left:12px;right:12px;bottom:12px;width:auto;padding:1rem;border-radius:18px}
+  .hero-glass h3{font-size:1rem}
+  .hero-glass p{font-size:.8rem}
+  .arrow-btn{width:42px;height:42px}
+  .marquee{margin-top:1.4rem;border-radius:18px;padding:1rem 0}
+  .marquee-track{gap:2.2rem}
+  .marquee-track span{font-size:.95rem}
+}
+
+@media (max-width:600px){
+  section{padding:60px 16px}
+  .section-title{font-size:2rem}
+  .section-sub{font-size:.95rem;margin-bottom:2.2rem}
+  .slide-left{transform:translateX(-28px)}
+  .slide-right{transform:translateX(28px)}
+  .projects-grid,.veille-grid,.cards-grid{grid-template-columns:1fr;gap:1.2rem}
+  .card img{height:180px}
+  .card-content{padding:1.3rem}
+  .about{gap:2rem}
+  .about-img img{width:220px;height:220px}
+  .about-text h3{font-size:1.6rem}
+  .skills-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .skill-card{padding:1.5rem 1rem;border-radius:20px}
+  .skill-card i{width:52px;height:52px;font-size:1.3rem;border-radius:15px;margin-bottom:1rem}
+  .skill-card h3{font-size:1.1rem}
+  .skill-card p{font-size:.85rem}
+  .contact-box{padding:3rem 1.4rem;border-radius:26px}
+  .social-links{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .social-links a{padding:13px 8px;font-size:.9rem;text-align:center}
+
+  .page-hero{padding:84px 14px 10px}
+  .page-card{min-height:0;border-radius:26px;padding:2.6rem 1.4rem}
+  .page-card>div{width:100%}
+  .page-card h1{font-size:2.3rem}
+  .page-card p{font-size:1rem;margin-bottom:1.6rem}
+  .page-card .btn-group{flex-direction:column}
+  .page-card .btn{width:100%}
+  .page-section{padding:40px 16px 56px}
+  .info-card{padding:1.6rem;border-radius:20px}
+  .slider-container{margin-bottom:80px}
+  .slider-wrapper{padding:16px 4px}
+  .cards-slider .info-card{height:auto;min-height:290px}
+  .btn-home{margin-top:2.2rem}
+}
+
+</style>
 </head>
 <body>
 
   <nav class="navbar" id="navbar">
-    <div class="nav-logo">Arena</div>
-    <div class="nav-links">
-      <a href="../index.html#about">À propos</a>
-      <a href="../index.html#projects">Projets</a>
-      <a href="../index.html#veille">Veille IA</a>
-      <a href="../index.html#contact">Contact</a>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><span class="logo-mark">A</span><span>Arena</span></a>
+      <div class="nav-links">
+        <a href="index.html#about">À propos</a>
+        <a href="index.html#projects">Projets</a>
+        <a href="index.html#veille">Veille IA</a>
+        <a href="index.html#skills">Compétences</a>
+        <a href="index.html#contact" class="nav-mobile-cta">Me contacter</a>
+      </div>
+      <a href="index.html#contact" class="btn btn-dark btn-sm nav-cta">Me contacter</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
-  <header class="project-hero">
-    <div class="hero-content">
-      <h1>Projet Supercar</h1>
-      <p>Concession automobile haut de gamme — Full-stack PHP/MySQL & Bootstrap</p>
-      <a href="https://arenaiorr.alwaysdata.net" target="_blank" class="btn">Visiter le site live</a>
+  <header class="page-hero">
+    <div class="page-card" style="--hero-img:url('../images/voitures.jpg')">
+      <div>
+        <h1>Projet Supercar</h1>
+        <p>Concession automobile haut de gamme — Full-stack PHP/MySQL & Bootstrap</p>
+        <div class="btn-group"><a href="https://arenaiorr.alwaysdata.net" target="_blank" class="btn btn-dark">Visiter le site live</a></div>
+      </div>
     </div>
   </header>
 
-  <section class="container">
+  <section class="page-section">
     <div class="slider-container">
       <button class="nav-btn prev-btn" aria-label="Précédent"><i class="fas fa-chevron-left"></i></button>
-      
       <div class="slider-wrapper">
         <div class="cards-slider" id="cardsSlider">
-          <div class="card">
+          <div class="info-card">
             <h3>Contexte du projet</h3>
             <p>Analyse des besoins pour Supercar et MultiSys. Étude du marché automobile et définition des objectifs stratégiques.</p>
-            <a href="../Contexte%20Supercar.pdf" target="_blank" class="btn">Voir le PDF</a>
+            <a href="../Contexte%20Supercar.pdf" target="_blank" class="btn btn-dark btn-sm">Voir le PDF</a>
           </div>
-
-          <div class="card">
+          <div class="info-card">
             <h3>Présentation</h3>
-            <p>Détails techniques : Catalogue dynamique, pagination, formulaires de contact et module de demande d'essai.</p>
-            <a href="https://gamma.app/docs/Supercar-Plateforme-de-Vente-Automobile-l5un582jkgvp8uo?mode=present#card-c4z8ccjgrlbxgqh" target="_blank" class="btn">Voir Présentation</a>
+            <p>Détails techniques : catalogue dynamique, pagination, formulaires de contact et module de demande d'essai.</p>
+            <a href="https://gamma.app/docs/Supercar-Plateforme-de-Vente-Automobile-l5un582jkgvp8uo?mode=present#card-c4z8ccjgrlbxgqh" target="_blank" class="btn btn-dark btn-sm">Voir Présentation</a>
           </div>
-
-          <div class="card">
+          <div class="info-card">
             <h3>Site Live</h3>
             <p>Déploiement sur Alwaysdata. Testez l'interface client et la fluidité de la navigation responsive.</p>
-            <a href="https://arenaiorr.alwaysdata.net" target="_blank" class="btn">Accéder au site</a>
+            <a href="https://arenaiorr.alwaysdata.net" target="_blank" class="btn btn-dark btn-sm">Accéder au site</a>
           </div>
-
-          <div class="card">
+          <div class="info-card">
             <h3>Rapport complet</h3>
-            <p>Analyse post-projet : Méthodologie Agile, gestion de la base de données MySQL et défis techniques résolus.</p>
-            <a href="../Rapport_Supercar.pdf" target="_blank" class="btn">Lire le rapport</a>
+            <p>Analyse post-projet : méthodologie Agile, gestion de la base MySQL et défis techniques résolus.</p>
+            <a href="../Rapport_Supercar.pdf" target="_blank" class="btn btn-dark btn-sm">Lire le rapport</a>
           </div>
-
-          <div class="card">
+          <div class="info-card">
             <h3>Fiche descriptive</h3>
-            <p>Description de la réalisation : Fonctionnalités, technologies utilisées et résultats obtenus.</p>
-            <a href="../Fiche Descriptive Supercar.pdf" class="btn">Lire fiche</a>
+            <p>Description de la réalisation : fonctionnalités, technologies utilisées et résultats obtenus.</p>
+            <a href="../Fiche Descriptive Supercar.pdf" target="_blank" class="btn btn-dark btn-sm">Lire la fiche</a>
           </div>
-
-          <div class="card">
+          <div class="info-card">
             <h3>Tableau de synthèse</h3>
             <p>Affichage des résultats et performances du projet.</p>
-            <a href="../Annexe 8-1 - Epreuve E6 - Tableau de synthese.pdf" class="btn">Afficher le tableau</a>
+            <a href="../Annexe 8-1 - Epreuve E6 - Tableau de synthese.pdf" target="_blank" class="btn btn-dark btn-sm">Afficher le tableau</a>
           </div>
         </div>
       </div>
-
       <button class="nav-btn next-btn" aria-label="Suivant"><i class="fas fa-chevron-right"></i></button>
     </div>
-
-    <a href="../index.html" class="btn-home">Retour au portfolio</a>
+    <a href="../index.html" class="btn btn-light btn-home">Retour au portfolio</a>
   </section>
 
   <script>
-    // Navbar Scroll Effect
-    window.addEventListener('scroll', () => {
-      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-    });
+// Navbar au scroll
+const nav = document.getElementById('navbar');
+const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 20);
+window.addEventListener('scroll', onScroll);
+onScroll();
 
-    // SLIDER LOGIC
-    const slider = document.getElementById('cardsSlider');
-    const nextBtn = document.querySelector('.next-btn');
-    const prevBtn = document.querySelector('.prev-btn');
-    
-    let currentIndex = 0;
+// Animations gauche / droite
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.slide-left, .slide-right').forEach(el => io.observe(el));
 
-    function getVisibleCards() {
-      if (window.innerWidth > 1100) return 3;
-      if (window.innerWidth > 768) return 2;
-      return 1;
-    }
+// Slider (pages Supercar & VMS)
+const slider = document.getElementById('cardsSlider');
+if (slider) {
+  const nextBtn = document.querySelector('.next-btn');
+  const prevBtn = document.querySelector('.prev-btn');
+  let currentIndex = 0;
 
-    function updateSlider() {
-      const card = document.querySelector('.card');
-      const cardWidth = card.offsetWidth;
-      const gap = parseFloat(getComputedStyle(slider).gap);
-      
-      // Calcul du déplacement
-      const moveDistance = currentIndex * (cardWidth + gap);
-      slider.style.transform = `translateX(-${moveDistance}px)`;
-    }
+  const visible = () => window.innerWidth > 1100 ? 3 : window.innerWidth > 768 ? 2 : 1;
+  const update = () => {
+    const card = slider.querySelector('.info-card');
+    const gap = parseFloat(getComputedStyle(slider).gap);
+    slider.style.transform = `translateX(-${currentIndex * (card.offsetWidth + gap)}px)`;
+  };
 
-    nextBtn.addEventListener('click', () => {
-      const totalCards = slider.children.length;
-      const visibleCards = getVisibleCards();
-      
-      if (currentIndex >= totalCards - visibleCards) {
-        currentIndex = 0; // Retour au début
-      } else {
-        currentIndex++;
-      }
-      updateSlider();
-    });
+  nextBtn.addEventListener('click', () => {
+    currentIndex = currentIndex >= slider.children.length - visible() ? 0 : currentIndex + 1;
+    update();
+  });
+  prevBtn.addEventListener('click', () => {
+    currentIndex = currentIndex <= 0 ? slider.children.length - visible() : currentIndex - 1;
+    update();
+  });
+  window.addEventListener('resize', () => { currentIndex = 0; update(); });
+  update();
+}
 
-    prevBtn.addEventListener('click', () => {
-      const totalCards = slider.children.length;
-      const visibleCards = getVisibleCards();
-      
-      if (currentIndex <= 0) {
-        currentIndex = totalCards - visibleCards; // Aller à la fin
-      } else {
-        currentIndex--;
-      }
-      updateSlider();
-    });
+// Menu mobile (burger)
+const toggle = document.getElementById('navToggle');
+if (toggle && nav) {
+  const setOpen = (open) => {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+  };
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 900) setOpen(false); });
+}
 
-    // Ajustement lors du redimensionnement de l'écran
-    window.addEventListener('resize', () => {
-      currentIndex = 0; // Reset pour éviter les décalages bizarres
-      updateSlider();
-    });
-
-    // Initialisation
-    updateSlider();
-  </script>
+</script>
 </body>
 </html>
